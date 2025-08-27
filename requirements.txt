@@ -1,0 +1,14 @@
+requests>=2.31.0          # HTTP client for Joplin API
+python-dotenv>=1.0.0      # Environment configuration  
+typing-extensions>=4.5.0  # Type hints support
+click>=8.0.0              # CLI framework
+rich>=13.0.0              # Rich terminal output
+colorama>=0.4.6           # Windows color support
+pydantic>=2.0.0           # Data validation
+schedule>=1.2.0           # Task scheduling
+
+# Testing dependencies
+pytest>=7.0.0             # Testing framework
+pytest-cov>=4.0.0         # Coverage reporting
+pytest-mock>=3.10.0       # Mock fixtures
+pytest-benchmark>=4.0.0   # Performance benchmarks
