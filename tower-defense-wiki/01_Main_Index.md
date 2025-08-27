@@ -2,6 +2,8 @@
 
 Welcome to the comprehensive documentation for the Rust + Bevy tower defense project! This wiki provides complete technical breakdown with interconnected navigation.
 
+**⚡ SYNC TEST UPDATE**: This line was added to test incremental sync functionality!
+
 ## 🎯 Project Overview
 
 **Current State**: Phase 1+ Complete - Full Combat System Operational

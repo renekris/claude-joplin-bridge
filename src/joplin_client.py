@@ -186,7 +186,7 @@ class JoplinClient:
         except:
             return False
     
-    def get_notes_in_folder(self, folder_id: str, limit: int = 1000) -> List[Dict[str, Any]]:
+    def get_notes_in_folder(self, folder_id: str, limit: int = 100) -> List[Dict[str, Any]]:
         """Get all notes in a specific folder with metadata for sync"""
         params = {
             'limit': limit,
