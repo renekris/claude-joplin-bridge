@@ -217,6 +217,47 @@ class JoplinManager:
                     else:
                         results["errors"].append(f"Failed to delete note: {file_path}")
         
+        # Process reverse sync: Joplin notes → local files
+        if not dry_run:
+            # Find Joplin notes that don't have corresponding local files
+            local_file_titles = set()
+            for file_path in current_files:
+                title = os.path.splitext(os.path.basename(file_path))[0]
+                local_file_titles.add(title)
+            
+            for note_title, note in joplin_notes_by_title.items():
+                if note_title not in local_file_titles:
+                    # This Joplin note doesn't have a corresponding local file
+                    try:
+                        # Get the full note content
+                        full_note = self.client.get_note(note['id'], include_body=True)
+                        
+                        # Create local file
+                        local_filename = f"{note_title}.md"
+                        local_filepath = os.path.join(folder_path, local_filename)
+                        
+                        # Sanitize filename for security
+                        safe_filename = os.path.basename(local_filename)
+                        safe_filepath = os.path.join(folder_path, safe_filename)
+                        
+                        with open(safe_filepath, 'w', encoding='utf-8') as f:
+                            f.write(full_note.get('body', ''))
+                        
+                        # Create file state for the new local file
+                        new_file_state = self.sync_manager.get_file_state(safe_filepath)
+                        new_file_state.joplin_id = note['id']
+                        new_file_state.joplin_updated_time = note.get('updated_time')
+                        new_file_state.last_sync_time = time.time()
+                        
+                        # Add to current files for state tracking
+                        relative_path = os.path.relpath(safe_filepath, folder_path)
+                        current_files[relative_path] = new_file_state
+                        
+                        results["actions"].append(f"Created from Joplin: {safe_filename}")
+                        
+                    except Exception as e:
+                        results["errors"].append(f"Error creating local file for note '{note_title}': {str(e)}")
+        
         # Update sync state
         new_sync_state = SyncState(
             folder_path=folder_path,
