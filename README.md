@@ -39,6 +39,13 @@ A comprehensive Python client for managing Joplin notes through the Web Clipper 
 - ✅ **Statistics Dashboard**: Complete analytics with folder distribution
 - ✅ **Interactive CLI**: Real-time command processing with help system
 
+### 🔄 Bidirectional Folder Synchronization (1 Command)
+- ✅ **Folder Sync**: Bidirectional synchronization between local folders and Joplin
+- ✅ **Change Detection**: MD5 hashing and timestamp-based change detection
+- ✅ **Conflict Resolution**: Intelligent conflict resolution with last-modified priority
+- ✅ **Dry Run Mode**: Preview sync operations before execution
+- ✅ **State Persistence**: Maintain sync history and metadata across sessions
+
 ### 🔒 Security & Reliability Features
 - ✅ **Path Traversal Protection**: Secure file operations with sanitization
 - ✅ **Encoding Safety**: UTF-8 + Latin-1 fallback for Windows compatibility
@@ -154,6 +161,11 @@ python manager.py export-folder "Archive" ./backup
 # Analytics & Interactive
 python manager.py stats                              # Show statistics
 python manager.py interactive                        # Interactive mode
+
+# Bidirectional Sync
+python manager.py sync-folder ./docs "Documentation" # Sync folder with Joplin
+python manager.py sync-folder ./project "My Project" --dry-run  # Preview sync
+python manager.py sync-folder ./notes "Notes" --extensions md,txt  # Custom extensions
 ```
 
 ### 📚 Wiki Creation Example
@@ -312,7 +324,7 @@ schedule>=1.2.0           # Task scheduling
 ## 🏆 ACHIEVEMENTS & PROJECT STATUS
 
 ### ✅ Major Milestones Completed
-- **Enterprise CLI**: 12 professional commands with Rich UI and progress tracking
+- **Enterprise CLI**: 13 professional commands with Rich UI and progress tracking
 - **Bulk Operations**: Import/export entire directory structures with safety controls  
 - **Security Hardening**: Path traversal protection and encoding safety for Windows
 - **API Reliability**: Fixed body content retrieval and field specification issues
@@ -320,7 +332,7 @@ schedule>=1.2.0           # Task scheduling
 - **Cross-Platform**: Permanent Windows Unicode fixes with fallback encoding
 
 ### 📊 Technical Specifications
-- **Commands**: 12 fully-functional CLI commands
+- **Commands**: 13 fully-functional CLI commands
 - **Security**: Path traversal protection + encoding safety
 - **Performance**: Optimized API limits and progress tracking
 - **Reliability**: Comprehensive error handling and recovery
