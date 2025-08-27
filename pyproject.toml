@@ -1,0 +1,110 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-joplin-bridge"
+version = "1.0.0"
+description = "Enterprise-grade Joplin note management with bidirectional sync and professional CLI interface"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0"
+authors = [
+    {name = "renekris", email = "contact@example.com"}
+]
+keywords = ["joplin", "note-management", "cli", "sync", "knowledge-management"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Groupware",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Utilities"
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "typing-extensions>=4.5.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "colorama>=0.4.6",
+    "pydantic>=2.0.0",
+    "schedule>=1.2.0"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-benchmark>=4.0.0"
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-benchmark>=4.0.0",
+    "black",
+    "flake8",
+    "mypy"
+]
+
+[project.scripts]
+claude-joplin-bridge = "claude_joplin_bridge.manager:main"
+joplin-bridge = "claude_joplin_bridge.manager:main"
+
+[project.urls]
+Homepage = "https://github.com/renekris/claude-joplin-bridge"
+Documentation = "https://github.com/renekris/claude-joplin-bridge#readme"
+Repository = "https://github.com/renekris/claude-joplin-bridge.git"
+Issues = "https://github.com/renekris/claude-joplin-bridge/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["claude_joplin_bridge*"]
+exclude = ["tests*", "tower-defense-wiki*", "src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=claude_joplin_bridge --cov-report=html --cov-report=term-missing"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true

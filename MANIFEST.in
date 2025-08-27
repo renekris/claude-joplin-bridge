@@ -1,0 +1,21 @@
+include README.md
+include LICENSE
+include requirements.txt
+include pyproject.toml
+include MANIFEST.in
+include pytest.ini
+
+recursive-include claude_joplin_bridge *.py
+recursive-include tests *.py
+
+# Exclude unnecessary files
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude * *.pyo
+recursive-exclude * .DS_Store
+recursive-exclude tower-defense-wiki *
+recursive-exclude src *
+exclude manager.py
+exclude setup_encoding.py
+exclude joplin-token.txt
+exclude wiki_content.md
