@@ -46,8 +46,11 @@ class JoplinManager:
     """Complete Joplin management system"""
     
     def __init__(self):
-        self.client = JoplinClient()
         self.config = self.load_config()
+        self.client = JoplinClient(
+            base_url=self.config['joplin']['base_url'],
+            token=self.config['joplin'].get('token')
+        )
         self.sync_manager = SyncManager()
         
     def load_config(self) -> Dict[str, Any]:
